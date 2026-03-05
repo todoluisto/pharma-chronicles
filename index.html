@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaChronicles — History of the Pharmaceutical Industry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a0f1e;--navy-light:#111a2e;--navy-mid:#162040;--navy-card:#0f1729;
+  --gold:#c9a84c;--gold-dim:#a08630;--gold-bright:#e4c76b;
+  --teal:#2ec4b6;--teal-dim:#1a8a7f;
+  --white:#f0f0f0;--gray:#8a8fa8;--gray-dark:#3a3f55;
+  --red:#e74c3c;--green:#27ae60;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
+  --transition:0.3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-mono);background:var(--navy);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold-bright)}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gray-dark);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,15,30,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-brand{font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:var(--gold);letter-spacing:1px}
+.nav-brand span{color:var(--white);font-weight:400}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--gray);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:var(--transition);position:relative;padding:.5rem 0}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);transition:var(--transition)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,168,76,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(46,196,182,.05) 0%,transparent 50%)}
+.hero-subtitle{font-family:var(--font-mono);font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-title{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-title .gold{color:var(--gold)}
+.hero-desc{max-width:600px;color:var(--gray);font-size:.9rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s .8s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border:1px solid var(--gold);color:var(--gold);font-family:var(--font-mono);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:transparent;transition:var(--transition);border-radius:2px}
+.btn:hover{background:var(--gold);color:var(--navy)}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold-bright)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--gold)}
+.hero-stat-label{font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-tag{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.75rem}
+.section-desc{color:var(--gray);font-size:.85rem;max-width:600px;margin:0 auto}
+
+/* ERA FILTERS */
+.era-filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2.5rem}
+.era-btn{padding:.4rem 1rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--gray-dark);background:transparent;color:var(--gray);cursor:pointer;transition:var(--transition);border-radius:2px}
+.era-btn:hover,.era-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.cat-filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.cat-btn{padding:.3rem .8rem;font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--gray-dark);background:transparent;color:var(--gray);cursor:pointer;transition:var(--transition);border-radius:10px}
+.cat-btn:hover,.cat-btn.active{border-color:var(--teal);color:var(--teal);background:rgba(46,196,182,.08)}
+
+/* TIMELINE */
+.timeline-container{position:relative;padding:1rem 0}
+.timeline-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);transform:translateX(-50%)}
+.timeline-item{display:flex;align-items:flex-start;margin-bottom:2rem;position:relative;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.timeline-item.visible{opacity:1;transform:translateY(0)}
+.timeline-item:nth-child(odd){flex-direction:row-reverse}
+.timeline-item:nth-child(odd) .tl-card{margin-left:0;margin-right:calc(50% + 2rem)}
+.timeline-item:nth-child(even) .tl-card{margin-left:calc(50% + 2rem);margin-right:0}
+.tl-dot{position:absolute;left:50%;top:1.2rem;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);transform:translateX(-50%);z-index:2;transition:var(--transition)}
+.timeline-item:hover .tl-dot{box-shadow:0 0 12px var(--gold);transform:translateX(-50%) scale(1.3)}
+.tl-card{background:var(--navy-card);border:1px solid rgba(201,168,76,.12);border-radius:4px;padding:1.2rem 1.5rem;cursor:pointer;transition:var(--transition);width:calc(50% - 2rem);max-width:480px}
+.tl-card:hover{border-color:var(--gold);box-shadow:0 4px 24px rgba(201,168,76,.1);transform:translateY(-2px)}
+.tl-year{font-family:var(--font-mono);font-size:.75rem;color:var(--gold);font-weight:600;margin-bottom:.3rem}
+.tl-title{font-family:var(--font-display);font-size:1.1rem;margin-bottom:.4rem;line-height:1.3}
+.tl-companies{font-size:.7rem;color:var(--teal);margin-bottom:.5rem}
+.tl-summary{font-size:.78rem;color:var(--gray);line-height:1.5}
+.tl-tag{display:inline-block;padding:.15rem .5rem;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;border-radius:10px;margin-top:.5rem;font-family:var(--font-mono)}
+.tl-tag[data-cat="M&A"]{background:rgba(201,168,76,.12);color:var(--gold)}
+.tl-tag[data-cat="Drug Approval"]{background:rgba(46,196,182,.12);color:var(--teal)}
+.tl-tag[data-cat="Company Founded"]{background:rgba(100,130,200,.12);color:#8aa4d6}
+.tl-tag[data-cat="Regulatory"]{background:rgba(231,76,60,.12);color:#e74c3c}
+.tl-tag[data-cat="Market Event"]{background:rgba(155,89,182,.12);color:#b57edc}
+.tl-tag[data-cat="IPO"]{background:rgba(39,174,96,.12);color:var(--green)}
+.tl-tag[data-cat="Partnership"]{background:rgba(52,152,219,.12);color:#5dade2}
+.tl-tag[data-cat="Patent"]{background:rgba(243,156,18,.12);color:#f39c12}
+.tl-tag[data-cat="Scientific"]{background:rgba(142,68,173,.12);color:#af7ac5}
+
+/* COMPANY EXPLORER */
+.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.company-card{background:var(--navy-card);border:1px solid rgba(201,168,76,.1);border-radius:4px;padding:1.5rem;cursor:pointer;transition:var(--transition)}
+.company-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.company-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.company-name{font-family:var(--font-display);font-size:1.2rem;font-weight:700}
+.company-founded{font-family:var(--font-mono);font-size:.7rem;color:var(--gold)}
+.company-hq{font-size:.7rem;color:var(--gray);margin-bottom:.8rem}
+.company-focus{display:inline-block;padding:.15rem .6rem;font-size:.6rem;background:rgba(46,196,182,.1);color:var(--teal);border-radius:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem}
+.company-products{font-size:.75rem;color:var(--gray);margin-bottom:.5rem}
+.company-products strong{color:var(--white)}
+.company-deals{font-size:.7rem;color:var(--gold-dim);line-height:1.6}
+
+/* QUIZ */
+#quiz{background:var(--navy-light);padding:5rem 2rem}
+.quiz-container{max-width:700px;margin:0 auto}
+.quiz-type-select{display:flex;gap:1rem;justify-content:center;margin-bottom:2rem}
+.quiz-start-area{text-align:center}
+.quiz-play{display:none}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;font-size:.75rem;color:var(--gray)}
+.quiz-progress-bar{height:3px;background:var(--gray-dark);border-radius:2px;flex:1;margin:0 1rem}
+.quiz-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .3s}
+.quiz-question-card{background:var(--navy-card);border:1px solid rgba(201,168,76,.12);border-radius:4px;padding:2rem;margin-bottom:1.5rem}
+.quiz-q-num{font-size:.7rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem}
+.quiz-q-text{font-family:var(--font-display);font-size:1.2rem;line-height:1.5;margin-bottom:1.5rem}
+.quiz-options{display:flex;flex-direction:column;gap:.6rem}
+.quiz-option{padding:.8rem 1.2rem;border:1px solid var(--gray-dark);border-radius:3px;font-family:var(--font-mono);font-size:.82rem;cursor:pointer;transition:var(--transition);background:transparent;color:var(--white);text-align:left;line-height:1.4}
+.quiz-option:hover:not(.disabled){border-color:var(--gold);background:rgba(201,168,76,.05)}
+.quiz-option.correct{border-color:var(--green)!important;background:rgba(39,174,96,.12)!important;color:var(--green)!important}
+.quiz-option.wrong{border-color:var(--red)!important;background:rgba(231,76,60,.12)!important;color:var(--red)!important}
+.quiz-option.disabled{cursor:default;opacity:.6}
+.quiz-option.disabled.correct{opacity:1}
+.quiz-explanation{display:none;padding:1rem 1.2rem;background:rgba(201,168,76,.06);border-left:3px solid var(--gold);margin-top:1rem;font-size:.78rem;color:var(--gray);line-height:1.6;border-radius:0 3px 3px 0}
+.quiz-explanation.show{display:block}
+.quiz-next-btn{display:none;margin-top:1.2rem}
+.quiz-results{display:none;text-align:center;padding:2rem}
+.quiz-score{font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:.5rem}
+.quiz-tier{font-family:var(--font-display);font-size:1.5rem;margin-bottom:1rem}
+.quiz-tier-desc{color:var(--gray);font-size:.85rem;margin-bottom:2rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:2rem;opacity:0;transition:opacity .3s}
+.modal-overlay.show{display:flex;opacity:1}
+.modal{background:var(--navy-light);border:1px solid rgba(201,168,76,.15);border-radius:6px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative;transform:scale(.95);transition:transform .3s}
+.modal-overlay.show .modal{transform:scale(1)}
+.modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border:1px solid var(--gray-dark);border-radius:50%;background:transparent;color:var(--gray);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal-tag{display:inline-block;padding:.2rem .6rem;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;border-radius:10px;margin-bottom:1rem;font-family:var(--font-mono)}
+.modal-year{font-family:var(--font-mono);font-size:.8rem;color:var(--gold);margin-bottom:.3rem}
+.modal-title{font-family:var(--font-display);font-size:1.6rem;margin-bottom:.5rem;line-height:1.3}
+.modal-companies{font-size:.8rem;color:var(--teal);margin-bottom:1.2rem}
+.modal-section{margin-bottom:1.2rem}
+.modal-section h4{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-family:var(--font-mono)}
+.modal-section p{font-size:.85rem;color:var(--gray);line-height:1.7}
+.modal-deal-value{font-family:var(--font-display);font-size:1.5rem;color:var(--gold-bright);margin:.5rem 0}
+.modal-related{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.modal-related-tag{padding:.2rem .6rem;font-size:.65rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);border-radius:10px;color:var(--gold-dim);cursor:pointer;transition:var(--transition)}
+.modal-related-tag:hover{background:rgba(201,168,76,.15);color:var(--gold)}
+
+/* ABOUT */
+#about{background:var(--navy);border-top:1px solid rgba(201,168,76,.1)}
+.about-content{max-width:700px;margin:0 auto;text-align:center}
+.about-content p{color:var(--gray);font-size:.85rem;line-height:1.8;margin-bottom:1rem}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(201,168,76,.08);font-size:.7rem;color:var(--gray-dark)}
+
+/* Loading shimmer */
+.tl-card.loading{background:linear-gradient(90deg,var(--navy-card) 25%,var(--navy-mid) 50%,var(--navy-card) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,15,30,.98);flex-direction:column;padding:1rem 2rem;gap:1rem;border-bottom:1px solid rgba(201,168,76,.15)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .timeline-line{left:1.5rem}
+  .timeline-item,.timeline-item:nth-child(odd){flex-direction:row}
+  .tl-card,.timeline-item:nth-child(odd) .tl-card,.timeline-item:nth-child(even) .tl-card{margin-left:3rem;margin-right:0;width:auto;max-width:none}
+  .tl-dot{left:1.5rem}
+  .hero-stats{flex-direction:column;gap:1.5rem}
+  .company-grid{grid-template-columns:1fr}
+  .modal{padding:1.5rem}
+  .quiz-type-select{flex-direction:column;align-items:center}
+  .chat-panel{width:calc(100vw - 2rem);right:1rem;bottom:5rem}
+}
+
+/* SME CHATBOT */
+.chat-toggle{position:fixed;bottom:1.5rem;right:1.5rem;z-index:3000;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dim));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,168,76,.4);transition:var(--transition)}
+.chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(201,168,76,.5)}
+.chat-toggle svg{width:26px;height:26px;fill:var(--navy)}
+.chat-toggle.open svg.icon-chat{display:none}
+.chat-toggle:not(.open) svg.icon-close{display:none}
+
+.chat-panel{position:fixed;bottom:6rem;right:1.5rem;z-index:3000;width:380px;max-height:520px;background:var(--navy-light);border:1px solid rgba(201,168,76,.2);border-radius:8px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.chat-panel.open{display:flex}
+.chat-header{padding:.8rem 1.2rem;background:rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.12);display:flex;align-items:center;gap:.6rem}
+.chat-header-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.chat-header-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--gold)}
+.chat-header-sub{font-size:.65rem;color:var(--gray);margin-left:auto}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;min-height:300px}
+.chat-msg{max-width:88%;padding:.65rem .9rem;border-radius:8px;font-size:.8rem;line-height:1.55;animation:fadeUp .3s forwards}
+.chat-msg.bot{align-self:flex-start;background:var(--navy-mid);border:1px solid rgba(201,168,76,.1);color:var(--white)}
+.chat-msg.user{align-self:flex-end;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.2);color:var(--gold-bright)}
+.chat-msg .msg-label{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.3rem;font-family:var(--font-mono)}
+.chat-msg a{color:var(--teal);text-decoration:underline;cursor:pointer}
+.chat-input-area{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(201,168,76,.1);background:rgba(10,15,30,.5)}
+.chat-input{flex:1;background:var(--navy-card);border:1px solid var(--gray-dark);border-radius:4px;padding:.55rem .8rem;font-family:var(--font-mono);font-size:.78rem;color:var(--white);outline:none;transition:var(--transition)}
+.chat-input:focus{border-color:var(--gold)}
+.chat-input::placeholder{color:var(--gray-dark)}
+.chat-send{background:var(--gold);border:none;border-radius:4px;padding:.55rem .8rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center}
+.chat-send:hover{background:var(--gold-bright)}
+.chat-send svg{width:16px;height:16px;fill:var(--navy)}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .8rem}
+.chat-sug{padding:.25rem .6rem;font-size:.65rem;font-family:var(--font-mono);background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);border-radius:10px;color:var(--gold-dim);cursor:pointer;transition:var(--transition)}
+.chat-sug:hover{background:rgba(201,168,76,.15);color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Pharma<span>Chronicles</span></div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active" data-section="hero">Home</a></li>
+    <li><a href="#timeline" data-section="timeline">Timeline</a></li>
+    <li><a href="#companies" data-section="companies">Companies</a></li>
+    <li><a href="#quiz" data-section="quiz">Quiz</a></li>
+    <li><a href="#about" data-section="about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-subtitle">An Interactive Journey Through</div>
+  <h1 class="hero-title">The History of <span class="gold">Pharma</span></h1>
+  <p class="hero-desc">From 19th-century apothecaries to trillion-dollar biotech empires — explore the deals, drugs, and decisions that shaped modern medicine.</p>
+  <div class="hero-cta">
+    <a href="#timeline" class="btn btn-primary">Explore Timeline</a>
+    <a href="#quiz" class="btn">Take the Quiz</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">Milestones</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Companies</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">40+</div><div class="hero-stat-label">Quiz Questions</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section">
+  <div class="section-header">
+    <div class="section-tag">Interactive Timeline</div>
+    <h2 class="section-title">Milestones That Shaped Pharma</h2>
+    <p class="section-desc">Scroll through 160+ years of pharmaceutical history — from early chemistry to precision medicine.</p>
+  </div>
+  <div class="era-filters" id="eraFilters"></div>
+  <div class="cat-filters" id="catFilters"></div>
+  <div class="timeline-container" id="timelineContainer">
+    <div class="timeline-line"></div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies" class="section">
+  <div class="section-header">
+    <div class="section-tag">Company Explorer</div>
+    <h2 class="section-title">The Players</h2>
+    <p class="section-desc">Browse the companies that built — and continue to shape — the pharmaceutical industry.</p>
+  </div>
+  <div class="company-grid" id="companyGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="quiz-container">
+    <div class="section-header">
+      <div class="section-tag">Test Your Knowledge</div>
+      <h2 class="section-title">Pharma IQ Quiz</h2>
+      <p class="section-desc">How well do you know the business side of pharma? 15 questions to find out.</p>
+    </div>
+    <div class="quiz-start-area" id="quizStart">
+      <div class="quiz-type-select">
+        <button class="btn btn-primary" onclick="startQuiz('mixed')">Mixed Quiz (15 Qs)</button>
+        <button class="btn" onclick="startQuiz('timeline')">Timeline Only</button>
+        <button class="btn" onclick="startQuiz('mc')">Multiple Choice Only</button>
+      </div>
+    </div>
+    <div class="quiz-play" id="quizPlay">
+      <div class="quiz-progress">
+        <span id="quizCount">1 / 15</span>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <span id="quizScore">Score: 0</span>
+      </div>
+      <div class="quiz-question-card">
+        <div class="quiz-q-num" id="quizQNum">Question 1</div>
+        <div class="quiz-q-text" id="quizQText"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-explanation" id="quizExplanation"></div>
+      </div>
+      <button class="btn btn-primary quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Next Question</button>
+    </div>
+    <div class="quiz-results" id="quizResults">
+      <div class="quiz-score" id="quizFinalScore"></div>
+      <div class="quiz-tier" id="quizTier"></div>
+      <div class="quiz-tier-desc" id="quizTierDesc"></div>
+      <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-header">
+    <div class="section-tag">About</div>
+    <h2 class="section-title">About PharmaChronicles</h2>
+  </div>
+  <div class="about-content">
+    <p>PharmaChronicles is an interactive educational platform that maps the business history of the pharmaceutical and biopharmaceutical industry. From the founding of legacy chemical companies in the 1800s through the biotech revolution, mega-mergers, patent cliffs, and the rise of precision medicine — this timeline captures the deals, approvals, and strategic decisions that built a trillion-dollar global industry.</p>
+    <p>All content is curated for learning purposes. Company data, deal values, and historical events are based on publicly available information as of early 2025.</p>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SME CHATBOT -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+  <svg class="icon-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-dot"></div>
+    <div class="chat-header-title">Pharma SME Bot</div>
+    <div class="chat-header-sub">Ask me anything</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="msg-label">Pharma SME</div>Hi! I'm your pharma industry expert. Ask me about companies, drugs, M&amp;A deals, regulatory milestones, or any topic covered in the timeline. Try a suggestion below!</div>
+  </div>
+  <div class="chat-suggestions" id="chatSuggestions">
+    <span class="chat-sug" onclick="askSuggestion(this)">Tell me about Pfizer</span>
+    <span class="chat-sug" onclick="askSuggestion(this)">What was the biggest M&amp;A deal?</span>
+    <span class="chat-sug" onclick="askSuggestion(this)">History of biotech</span>
+    <span class="chat-sug" onclick="askSuggestion(this)">What is Gleevec?</span>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask about pharma history..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<footer>PharmaChronicles &copy; 2025 &mdash; Built for education. Not investment advice.</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const MILESTONES = [
+  {id:1,year:1863,title:"Bayer Founded",companies:["Bayer"],era:"Early Pharma",category:"Company Founded",summary:"Friedrich Bayer and Johann Friedrich Weskott found a dyestuffs company in Barmen, Germany, which would become one of the world's largest pharmaceutical companies.",detail:"Originally a dye manufacturer, Bayer pivoted to pharmaceuticals by the late 19th century. The company's chemical expertise laid the groundwork for its legendary drug discoveries.",dealValue:null,outcome:"Bayer grew into a global life sciences leader with blockbusters like aspirin and a major crop science division.",related:["Aspirin Launch","Bayer/Monsanto"]},
+  {id:2,year:1886,title:"Johnson & Johnson Incorporated",companies:["Johnson & Johnson"],era:"Early Pharma",category:"Company Founded",summary:"Brothers Robert, James, and Edward Mead Johnson found J&J in New Brunswick, NJ, pioneering sterile surgical supplies.",detail:"J&J was one of the first companies to mass-produce sterile surgical dressings, revolutionizing wound care. The company's credo, written in 1943, became a landmark in corporate responsibility.",dealValue:null,outcome:"J&J became the world's largest and most diversified healthcare company, spanning pharma, medtech, and consumer health.",related:["J&J Consumer Health Spinoff"]},
+  {id:3,year:1897,title:"Aspirin Synthesized by Bayer",companies:["Bayer"],era:"Early Pharma",category:"Drug Approval",summary:"Felix Hoffmann at Bayer synthesizes acetylsalicylic acid (aspirin), creating one of the most successful drugs in history.",detail:"Aspirin became the world's first blockbuster drug and established the model of pharmaceutical commercialization. Bayer's branding and marketing of Aspirin set the template for the modern pharma industry.",dealValue:null,outcome:"Aspirin remains one of the most widely used drugs globally, over 120 years later. It established Bayer's pharma credentials.",related:["Bayer Founded"]},
+  {id:4,year:1901,title:"Pfizer Expands Beyond Chemicals",companies:["Pfizer"],era:"Early Pharma",category:"Market Event",summary:"Originally a fine chemicals maker (founded 1849), Pfizer begins shifting to pharmaceutical production after success with citric acid mass production.",detail:"Charles Pfizer and Charles Erhart had founded the company in 1849 in Brooklyn. The shift to pharmaceuticals, accelerated by mass production of penicillin in WWII, set Pfizer on its path to becoming the world's largest pharma company.",dealValue:null,outcome:"Pfizer became a pharmaceutical powerhouse, eventually producing Lipitor, Viagra, and the COVID-19 vaccine.",related:["Pfizer WWII Penicillin","Pfizer/Warner-Lambert"]},
+  {id:5,year:1906,title:"Pure Food and Drug Act Signed",companies:["U.S. Government"],era:"Early Pharma",category:"Regulatory",summary:"The U.S. passes the Pure Food and Drug Act, the first major federal law regulating pharmaceuticals and food safety.",detail:"Prompted by muckraking journalism (Upton Sinclair's 'The Jungle') and widespread patent medicine fraud, this act required accurate labeling and prohibited adulterated drugs. It laid the foundation for the FDA.",dealValue:null,outcome:"Created the Bureau of Chemistry (precursor to the FDA), establishing the principle that drugs must be safe and honestly labeled.",related:["FDA Established"]},
+  {id:6,year:1938,title:"FDA Established (Federal Food, Drug, and Cosmetic Act)",companies:["U.S. Government"],era:"Early Pharma",category:"Regulatory",summary:"After the sulfanilamide disaster kills 107 people, Congress passes the FD&C Act, requiring drugs prove safety before marketing.",detail:"The Elixir Sulfanilamide tragedy (a toxic solvent killed over 100 people, mostly children) galvanized public demand for drug safety regulation. The 1938 Act created the modern FDA and established pre-market safety review.",dealValue:null,outcome:"The FDA became the global gold standard for drug regulation. Pre-market approval became mandatory.",related:["Pure Food and Drug Act","Kefauver-Harris Amendment"]},
+  {id:7,year:1941,title:"Pfizer Mass-Produces Penicillin for WWII",companies:["Pfizer"],era:"Early Pharma",category:"Market Event",summary:"Pfizer pioneers deep-tank fermentation to mass-produce penicillin, becoming the world's largest supplier for Allied forces.",detail:"While other companies used surface fermentation, Pfizer invested in deep-tank fermentation technology, dramatically scaling penicillin output. By D-Day, Pfizer was producing 90% of the penicillin used by Allied forces.",dealValue:null,outcome:"Established Pfizer as a pharmaceutical manufacturing leader and generated enormous revenue that funded future drug development.",related:["Pfizer Expands"]},
+  {id:8,year:1943,title:"Roche Founded in Switzerland (Expansion Era)",companies:["Roche"],era:"Early Pharma",category:"Market Event",summary:"Roche (founded 1896) begins its global expansion with vitamin production and early pharma R&D in Basel, Switzerland.",detail:"Fritz Hoffmann-La Roche founded the company in 1896. By the 1940s, Roche had become a major vitamin producer and was expanding into pharmaceuticals. The company's commitment to research would eventually make it the world's largest biotech-focused pharma company.",dealValue:null,outcome:"Roche became the world leader in oncology and diagnostics, and a pioneer in personalized medicine.",related:["Roche/Genentech"]},
+  {id:9,year:1952,title:"Chlorpromazine (Thorazine) Approved",companies:["Rhône-Poulenc","Smith Kline & French"],era:"Early Pharma",category:"Drug Approval",summary:"The first antipsychotic drug is approved, revolutionizing psychiatry and demonstrating the commercial potential of CNS drugs.",detail:"Discovered by Henri Laborit and marketed by Smith Kline & French as Thorazine, chlorpromazine transformed mental health treatment. It was the first drug to effectively treat psychosis and ushered in the era of psychopharmacology.",dealValue:null,outcome:"Deinstitutionalization of mental health patients began. CNS became a major therapeutic area for pharma.",related:[]},
+  {id:10,year:1953,title:"Merck Goes Public",companies:["Merck & Co."],era:"Early Pharma",category:"IPO",summary:"Merck & Co. (U.S.) becomes a publicly traded company, funding aggressive R&D investment in vaccines and small molecules.",detail:"George W. Merck led the company with a philosophy that 'medicine is for the people, not for the profits.' Merck's IPO funded landmark research in cardiovascular, infectious disease, and vaccines.",dealValue:null,outcome:"Merck became one of the most respected pharma companies globally, producing Singulair, Keytruda, and Gardasil.",related:["Keytruda Approval"]},
+  {id:11,year:1955,title:"Jonas Salk's Polio Vaccine Licensed",companies:["Multiple manufacturers"],era:"The Blockbuster Era",category:"Drug Approval",summary:"The Salk polio vaccine is declared safe and effective, virtually eliminating polio in the developed world and demonstrating the power of vaccines.",detail:"Salk famously did not patent the vaccine, saying 'Could you patent the sun?' The mass vaccination campaign was one of the greatest public health achievements in history. It also demonstrated pharma's potential for societal impact at scale.",dealValue:null,outcome:"Polio cases dropped 95% within two years. Vaccines became a critical pharma business line.",related:[]},
+  {id:12,year:1960,title:"The Pill (Enovid) Changes Healthcare",companies:["G.D. Searle"],era:"The Blockbuster Era",category:"Drug Approval",summary:"FDA approves Enovid, the first oral contraceptive, creating an entirely new drug category and transforming women's healthcare.",detail:"Developed by Carl Djerassi and Gregory Pincus, the birth control pill became one of the most prescribed drugs in history. G.D. Searle (later acquired by Monsanto, then Pfizer) pioneered what became a multi-billion-dollar market.",dealValue:null,outcome:"Oral contraceptives became a massive market. Searle was eventually acquired by Pfizer through the Monsanto/Pharmacia chain.",related:[]},
+  {id:13,year:1962,title:"Kefauver-Harris Amendment",companies:["U.S. Government"],era:"The Blockbuster Era",category:"Regulatory",summary:"After the thalidomide disaster in Europe, the U.S. passes landmark legislation requiring drugs prove both safety AND efficacy before FDA approval.",detail:"Thalidomide caused severe birth defects in thousands of babies in Europe. While FDA reviewer Frances Kelsey had blocked U.S. approval, the tragedy prompted Congress to strengthen drug regulation. The amendment required controlled clinical trials for efficacy — the foundation of modern drug development.",dealValue:null,outcome:"Clinical trials became mandatory. Drug development timelines lengthened but safety improved dramatically. The modern regulatory framework was born.",related:["FDA Established"]},
+  {id:14,year:1965,title:"Roche Launches Valium",companies:["Roche"],era:"The Blockbuster Era",category:"Drug Approval",summary:"Roche's Valium (diazepam) becomes the world's most prescribed drug, making Roche enormously profitable and establishing the blockbuster model.",detail:"Leo Sternbach's discovery of benzodiazepines gave Roche two massive hits: Librium (1960) and Valium (1963). Valium became the first drug to reach $1 billion in sales, essentially inventing the 'blockbuster drug' concept.",dealValue:null,outcome:"Valium was the world's most prescribed drug from 1969-1982. It demonstrated that a single drug could drive company-wide profitability.",related:["Roche Founded"]},
+  {id:15,year:1975,title:"Hatch-Waxman Seeds the Generics Industry",companies:["U.S. Government"],era:"The Blockbuster Era",category:"Regulatory",summary:"The Drug Price Competition and Patent Term Restoration Act (Hatch-Waxman) creates the legal framework for generic drugs and patent extensions.",detail:"Hatch-Waxman balanced two goals: incentivizing innovation (patent term extensions, data exclusivity) and promoting access (abbreviated approval pathway for generics via ANDAs). This law created the generics industry as we know it.",dealValue:null,outcome:"Generic drugs went from a niche market to 90%+ of U.S. prescriptions. Created companies like Teva, Mylan, and Sandoz.",related:["Teva Acquisitions"]},
+  {id:16,year:1976,title:"Genentech Founded — Birth of Biotech",companies:["Genentech"],era:"Biotech Revolution",category:"Company Founded",summary:"Herbert Boyer (UCSF scientist) and Robert Swanson (venture capitalist) found Genentech, creating the biotechnology industry.",detail:"Boyer's recombinant DNA work at UCSF, combined with Swanson's business vision, launched the biotech industry. Their founding meeting at a San Francisco bar led to a company that would revolutionize medicine by producing human proteins using engineered bacteria.",dealValue:null,outcome:"Genentech pioneered recombinant DNA technology commercially, producing human insulin, growth hormone, and later Herceptin and Avastin.",related:["Genentech IPO","Roche/Genentech"]},
+  {id:17,year:1980,title:"Genentech IPO — Biotech's Big Bang",companies:["Genentech"],era:"Biotech Revolution",category:"IPO",summary:"Genentech's IPO raises $35M in minutes, with shares jumping from $35 to $88 on the first day — one of the most successful IPOs in Wall Street history.",detail:"Genentech had no commercial products at the time of its IPO. Investors were buying the promise of recombinant DNA technology. The IPO's success opened the floodgates for biotech financing and created the template for biotech company formation: academic science → startup → IPO → drug development.",dealValue:"$35M raised; peak market cap $532M on day one",outcome:"Launched the biotech investment era. Hundreds of biotech companies were founded in the following decade.",related:["Genentech Founded","Amgen Founded"]},
+  {id:18,year:1980,title:"Bayh-Dole Act Enables University Tech Transfer",companies:["U.S. Government"],era:"Biotech Revolution",category:"Regulatory",summary:"The Bayh-Dole Act allows universities to patent federally funded research, catalyzing the commercialization of academic science.",detail:"Before Bayh-Dole, the U.S. government retained rights to inventions from federally funded research. The act allowed universities to patent discoveries, creating tech transfer offices and licensing deals with industry. This became a primary pipeline for biotech innovation.",dealValue:null,outcome:"University patents skyrocketed. Stanford and Columbia earned billions from key biotech patents. The academic-industry pipeline became central to drug discovery.",related:["Genentech Founded"]},
+  {id:19,year:1980,title:"Amgen Founded",companies:["Amgen"],era:"Biotech Revolution",category:"Company Founded",summary:"Applied Molecular Genetics (Amgen) is founded in Thousand Oaks, California, becoming the world's largest independent biotech company.",detail:"Founded by a group of scientists and venture capitalists, Amgen would go on to develop Epogen (epoetin alfa) and Neupogen (filgrastim), two of the most successful biotech drugs ever. These products established Amgen as the biotech industry's most profitable company.",dealValue:null,outcome:"Amgen became the world's largest biotech company by revenue, with blockbusters Enbrel, Epogen, Neulasta, and later Repatha and Lumakras.",related:["Genentech Founded","Amgen/Immunex"]},
+  {id:20,year:1982,title:"Humulin (Recombinant Insulin) Approved",companies:["Genentech","Eli Lilly"],era:"Biotech Revolution",category:"Drug Approval",summary:"The FDA approves Humulin, the first recombinant DNA drug — human insulin produced in bacteria. Manufactured by Eli Lilly using Genentech's technology.",detail:"Humulin was a watershed moment: the first product of genetic engineering to reach patients. Genentech developed the technology; Eli Lilly manufactured and marketed it. This partnership model became a template for biotech-pharma collaborations.",dealValue:null,outcome:"Proved biotech could deliver real medicines. Opened the door for EPO, growth hormone, interferons, and monoclonal antibodies.",related:["Genentech Founded"]},
+  {id:21,year:1984,title:"Orphan Drug Act Creates Rare Disease Market",companies:["U.S. Government"],era:"Biotech Revolution",category:"Regulatory",summary:"The Orphan Drug Act provides tax credits, marketing exclusivity, and grants for drugs treating rare diseases, creating an entirely new pharma business model.",detail:"Before this act, rare disease drug development was economically unfeasible. The law's incentives (7 years of marketing exclusivity, tax credits for R&D, FDA fee waivers) created the rare disease pharma model. Companies like Genzyme, BioMarin, and Alexion were built entirely on this framework.",dealValue:null,outcome:"Over 500 orphan drugs approved. Created companies like Genzyme (acquired by Sanofi for $20B) and Alexion (acquired by AstraZeneca for $39B).",related:[]},
+  {id:22,year:1987,title:"AZT Approved for HIV/AIDS",companies:["Burroughs Wellcome"],era:"Biotech Revolution",category:"Drug Approval",summary:"AZT (zidovudine) becomes the first FDA-approved drug for HIV/AIDS, igniting both hope and controversy over drug pricing.",detail:"AZT was approved in record time (20 months from clinical trial start to approval). The drug cost $10,000/year, sparking massive protests by ACT UP and launching a national debate about drug pricing that continues today. Burroughs Wellcome (later GlaxoWellcome, then GSK) faced intense public pressure.",dealValue:null,outcome:"HIV became a manageable chronic condition. Drug pricing became a permanent political issue. Accelerated approval pathways were established.",related:["Gilead HIV Portfolio"]},
+  {id:23,year:1988,title:"Novo Nordisk Formed via Merger",companies:["Novo Nordisk"],era:"Biotech Revolution",category:"M&A",summary:"Danish companies Novo Industri and Nordisk Gentofte merge to form Novo Nordisk, creating the world's dominant insulin and diabetes company.",detail:"Both companies had been producing insulin since the 1920s and were fierce competitors in Denmark. The merger created a diabetes powerhouse that would eventually dominate the GLP-1 receptor agonist market with Ozempic and Wegovy.",dealValue:null,outcome:"Novo Nordisk became the world's most valuable pharma company by 2024, driven by Ozempic/Wegovy demand. Market cap exceeded $500B.",related:["Ozempic/Wegovy Launch"]},
+  {id:24,year:1992,title:"Taxol (Paclitaxel) Approved — Bristol-Myers Squibb",companies:["Bristol-Myers Squibb"],era:"Biotech Revolution",category:"Drug Approval",summary:"FDA approves Taxol for ovarian cancer, derived from the Pacific yew tree bark, becoming one of the most successful cancer drugs ever.",detail:"Taxol's journey from a natural product discovered by the NCI to a blockbuster drug was decades long. BMS controversially received exclusive rights to commercialize a drug developed with taxpayer funding. At peak, Taxol generated $1.6B/year.",dealValue:null,outcome:"Taxol became the best-selling cancer drug of the 1990s and advanced the field of plant-derived chemotherapy. The controversy influenced future government-pharma IP negotiations.",related:["BMS/Celgene"]},
+  {id:25,year:1993,title:"Novartis Created from Ciba-Geigy/Sandoz Merger",companies:["Novartis","Ciba-Geigy","Sandoz"],era:"Biotech Revolution",category:"M&A",summary:"Swiss chemical giants Ciba-Geigy and Sandoz merge to form Novartis, creating the world's largest pharmaceutical company at the time.",detail:"The $36B merger was the largest in corporate history at that time. The combined company brought together Sandoz's generics business (Sandoz/Hexal) and Ciba-Geigy's innovative pharma pipeline. Novartis CEO Daniel Vasella became one of pharma's most prominent leaders.",dealValue:"$36B merger",outcome:"Novartis became a top-3 pharma company globally. Its Sandoz division became the world's largest generics company. Key drugs: Gleevec, Entresto, Cosentyx.",related:["Gleevec Approval"]},
+  {id:26,year:1996,title:"PDUFA & Faster FDA Reviews",companies:["U.S. Government"],era:"Biotech Revolution",category:"Regulatory",summary:"The Prescription Drug User Fee Act (PDUFA), first enacted in 1992, drives dramatically faster FDA review times through industry-funded reviewer positions.",detail:"PDUFA allowed the FDA to collect user fees from pharma companies to hire additional reviewers. Median approval times dropped from over 30 months to under 12. The act was reauthorized every 5 years, each time expanding FDA's capabilities. It fundamentally changed the FDA from a bottleneck to a partner in drug development.",dealValue:null,outcome:"FDA became the fastest major regulatory agency globally. U.S. became the preferred first-launch market for new drugs.",related:[]},
+  {id:27,year:1998,title:"Herceptin Approved — Targeted Cancer Therapy Arrives",companies:["Genentech","Roche"],era:"Biotech Revolution",category:"Drug Approval",summary:"FDA approves Herceptin (trastuzumab) for HER2+ breast cancer — the first monoclonal antibody targeting a specific cancer biomarker.",detail:"Herceptin was the product of Dennis Slamon's persistence and Genentech's science. It proved that targeting a specific molecular pathway in cancer could save lives. HER2+ patients went from the worst prognosis to among the best in breast cancer. It validated the concept of personalized/precision medicine.",dealValue:null,outcome:"Generated $7B+/year at peak. Launched the targeted therapy revolution. Proved the precision medicine model commercially.",related:["Roche/Genentech","Genentech Founded"]},
+  {id:28,year:1999,title:"AstraZeneca Formed via Merger",companies:["Astra AB","Zeneca Group"],era:"Consolidation Era",category:"M&A",summary:"Swedish Astra AB and British Zeneca Group merge to form AstraZeneca, creating a top-10 global pharmaceutical company.",detail:"The $35B merger combined Astra's GI franchise (Prilosec/Nexium) with Zeneca's oncology and cardiovascular portfolios. The merger was driven by the need for scale in the increasingly competitive global pharma market.",dealValue:"$35B merger",outcome:"AstraZeneca became a major player in oncology (Tagrisso, Imfinzi), respiratory, and cardiovascular disease. The COVID-19 vaccine further elevated its profile.",related:["AstraZeneca/MedImmune","AstraZeneca COVID Vaccine"]},
+  {id:29,year:2000,title:"Pfizer Acquires Warner-Lambert (Lipitor)",companies:["Pfizer","Warner-Lambert"],era:"Consolidation Era",category:"M&A",summary:"Pfizer wins a hostile bidding war to acquire Warner-Lambert for $90B, gaining full control of Lipitor — the best-selling drug in history.",detail:"Warner-Lambert had agreed to merge with American Home Products, but Pfizer launched an aggressive counter-bid to secure Lipitor (atorvastatin), which it had been co-promoting. The deal made Pfizer the world's largest pharma company. Lipitor went on to generate $125B+ in lifetime revenue.",dealValue:"$90B acquisition",outcome:"Lipitor became the first drug to exceed $10B/year in sales and the best-selling drug of all time ($125B+ lifetime). Pfizer became the world's #1 pharma company.",related:["Pfizer/Wyeth","Pfizer Expands"]},
+  {id:30,year:2001,title:"Gleevec (Imatinib) Approved — Precision Medicine Proof",companies:["Novartis"],era:"Consolidation Era",category:"Drug Approval",summary:"FDA approves Gleevec for CML in record time. The targeted therapy transforms a fatal cancer into a manageable disease, validating precision oncology.",detail:"Gleevec (imatinib) targeted the BCR-ABL fusion protein specific to CML. It turned a disease with a 5-year survival rate of 30% into one with 90%+ survival. Developed by Brian Druker and Novartis, Gleevec became the poster child for targeted therapy and precision medicine.",dealValue:null,outcome:"Gleevec generated $4.7B/year at peak. Proved that targeting specific mutations could cure cancers. Launched the targeted oncology revolution.",related:["Novartis Created"]},
+  {id:31,year:2002,title:"Amgen Acquires Immunex (Enbrel)",companies:["Amgen","Immunex"],era:"Consolidation Era",category:"M&A",summary:"Amgen acquires Immunex for $16B, gaining Enbrel (etanercept), which becomes one of the best-selling drugs in history.",detail:"Enbrel, a TNF inhibitor for rheumatoid arthritis and psoriasis, was supply-constrained under Immunex. Amgen's manufacturing capabilities solved this problem. The deal made Amgen the undisputed leader in the biotech industry.",dealValue:"$16B acquisition",outcome:"Enbrel generated $5B+/year at peak. Amgen became the world's largest biotech company by revenue.",related:["Amgen Founded"]},
+  {id:32,year:2004,title:"Sanofi Acquires Aventis",companies:["Sanofi","Aventis"],era:"Consolidation Era",category:"M&A",summary:"Sanofi-Synthélabo acquires Aventis for $65B after a hostile bid, creating Sanofi-Aventis (later just Sanofi), France's largest pharma company.",detail:"The French government encouraged the deal to create a national pharma champion. The merger combined Sanofi's cardiovascular portfolio with Aventis's diabetes and vaccines businesses. The deal was initially hostile before Aventis's board relented.",dealValue:"$65B acquisition",outcome:"Sanofi became a top-5 global pharma company and the world leader in vaccines (through Sanofi Pasteur) and diabetes (Lantus insulin).",related:[]},
+  {id:33,year:2006,title:"AstraZeneca Acquires MedImmune",companies:["AstraZeneca","MedImmune"],era:"Consolidation Era",category:"M&A",summary:"AstraZeneca acquires MedImmune, the largest independent U.S. biotech focused on biologics and vaccines, for $15.6B.",detail:"MedImmune gave AstraZeneca a biologics platform and R&D capability in respiratory diseases and oncology. The deal reflected the industry trend of big pharma acquiring biotech capabilities rather than building them internally.",dealValue:"$15.6B acquisition",outcome:"MedImmune's platform contributed to AstraZeneca's oncology portfolio and COVID-19 vaccine development (the Oxford/AZ vaccine used MedImmune's adenovirus vector technology).",related:["AstraZeneca Formed","AstraZeneca COVID Vaccine"]},
+  {id:34,year:2007,title:"AbbVie's Predecessor: Abbott's Pharma Division Grows",companies:["Abbott Laboratories"],era:"Consolidation Era",category:"Market Event",summary:"Abbott Laboratories launches Humira (adalimumab), which begins its ascent to become the best-selling drug of all time by annual revenue.",detail:"Humira was approved in 2002 but gained blockbuster momentum as indications expanded. Abbott's pharma division would later be spun off as AbbVie in 2013. Humira's patent fortress and label expansion strategy became a masterclass in pharmaceutical lifecycle management.",dealValue:null,outcome:"Humira generated $21B in peak annual sales (2022), becoming the best-selling drug ever by annual revenue. Total lifetime revenue exceeded $200B.",related:["AbbVie Spinoff","AbbVie/Allergan"]},
+  {id:35,year:2009,title:"Pfizer Acquires Wyeth",companies:["Pfizer","Wyeth"],era:"Consolidation Era",category:"M&A",summary:"Pfizer acquires Wyeth for $68B, gaining Prevnar vaccine and biologics capabilities, in the largest pharma deal at that time.",detail:"The deal was driven by Pfizer's looming Lipitor patent cliff. Wyeth brought the Prevnar vaccine franchise, a strong biologics pipeline, and consumer health brands. The acquisition diversified Pfizer away from small molecules.",dealValue:"$68B acquisition",outcome:"Prevnar became a $6B+/year franchise. Wyeth's biologics expertise helped Pfizer transition to a more diversified portfolio.",related:["Pfizer/Warner-Lambert"]},
+  {id:36,year:2009,title:"Roche Acquires Genentech",companies:["Roche","Genentech"],era:"Consolidation Era",category:"M&A",summary:"Roche acquires the 44% of Genentech it didn't already own for $46.8B, fully integrating the biotech pioneer.",detail:"Roche had owned 56% of Genentech since 1990. The full acquisition gave Roche complete control of Genentech's oncology portfolio (Avastin, Herceptin, Rituxan) and its South San Francisco R&D engine. The deal made Roche the world's largest biotech company.",dealValue:"$46.8B for remaining 44% stake",outcome:"Roche became the global leader in oncology. Genentech's drugs generated $20B+/year. The South San Francisco campus remains a biotech innovation hub.",related:["Genentech Founded","Herceptin Approved"]},
+  {id:37,year:2011,title:"Gilead Acquires Pharmasset",companies:["Gilead Sciences","Pharmasset"],era:"Consolidation Era",category:"M&A",summary:"Gilead acquires Pharmasset for $11.2B, gaining sofosbuvir — which becomes Sovaldi/Harvoni and cures Hepatitis C.",detail:"The deal was considered expensive at the time (Pharmasset had no commercial products). But sofosbuvir-based regimens achieved 95%+ cure rates for Hep C in 8-12 weeks. Sovaldi launched at $84,000 for a course of treatment, generating massive revenue but also intense pricing controversy.",dealValue:"$11.2B acquisition",outcome:"Sovaldi/Harvoni generated $19B in their first two years. The Hep C franchise generated $50B+ total. One of the most successful pharma acquisitions in history.",related:[]},
+  {id:38,year:2013,title:"AbbVie Spins Off from Abbott",companies:["AbbVie","Abbott Laboratories"],era:"Consolidation Era",category:"Market Event",summary:"Abbott Laboratories spins off its pharmaceutical division as AbbVie, creating a pure-play pharma company centered on Humira.",detail:"The spin-off separated Abbott's diversified medtech/diagnostics/nutrition business from its pharma operations. AbbVie debuted with Humira as its centerpiece and immediately became one of the world's largest pharma companies.",dealValue:null,outcome:"AbbVie became a top-5 pharma company. The spin-off created over $200B in combined market value. AbbVie aggressively pursued M&A to diversify beyond Humira.",related:["Abbott Humira","AbbVie/Allergan"]},
+  {id:39,year:2014,title:"Actavis/Allergan Megamerger",companies:["Actavis","Allergan"],era:"Consolidation Era",category:"M&A",summary:"Actavis acquires Allergan for $66B, taking the Allergan name. The deal creates a top-10 pharma company with Botox as its crown jewel.",detail:"Actavis (formerly Watson Pharmaceuticals) had grown through serial acquisitions. The Allergan deal was partly a white knight defense after Valeant's hostile bid for Allergan. The combined company took the Allergan name and became a major branded pharma player.",dealValue:"$66B acquisition",outcome:"The Allergan brand and Botox franchise became central to the company's identity before its eventual acquisition by AbbVie.",related:["AbbVie/Allergan"]},
+  {id:40,year:2015,title:"Pfizer/Allergan Tax Inversion Blocked",companies:["Pfizer","Allergan"],era:"Precision Medicine Era",category:"M&A",summary:"Pfizer's $160B merger with Allergan — the largest pharma deal ever proposed — collapses after U.S. Treasury rules target tax inversions.",detail:"Pfizer sought to redomicile to Ireland (where Allergan was incorporated) to lower its tax rate. The deal would have created the world's largest pharma company. The Obama administration's Treasury Department issued new rules specifically targeting such inversions, killing the deal.",dealValue:"$160B (blocked)",outcome:"The deal's failure preserved Allergan as an independent company (later acquired by AbbVie). It effectively ended the pharma tax inversion trend.",related:["AbbVie/Allergan"]},
+  {id:41,year:2016,title:"Mylan's EpiPen Pricing Scandal",companies:["Mylan"],era:"Precision Medicine Era",category:"Market Event",summary:"Mylan faces Congressional hearings after raising EpiPen prices from $100 to $600 over a decade, becoming a symbol of pharma pricing controversies.",detail:"EpiPen's price increases (500%+ over 7 years) triggered bipartisan outrage. CEO Heather Bresch testified before Congress. The scandal accelerated calls for drug pricing reform and damaged the generics industry's public image.",dealValue:null,outcome:"Mylan introduced a generic version. The company eventually merged with Pfizer's Upjohn to form Viatris. Drug pricing became a top political issue.",related:[]},
+  {id:42,year:2017,title:"Keytruda (Pembrolizumab) Dominates Immuno-Oncology",companies:["Merck & Co."],era:"Precision Medicine Era",category:"Drug Approval",summary:"Merck's Keytruda surpasses Bristol-Myers Squibb's Opdivo in the PD-1 checkpoint inhibitor race, becoming the world's top-selling cancer drug.",detail:"Keytruda's KEYNOTE-024 trial showed superiority as first-line lung cancer monotherapy, giving it the edge over Opdivo. By 2023, Keytruda was generating $25B/year and was approved in 30+ indications. It became the best-selling drug in the world.",dealValue:null,outcome:"Keytruda became the world's #1 selling drug at $25B+/year. Merck's market cap more than doubled. Immuno-oncology became pharma's most competitive space.",related:["Merck IPO"]},
+  {id:43,year:2017,title:"CAR-T Cell Therapy Approved (Kymriah & Yescarta)",companies:["Novartis","Gilead/Kite"],era:"Precision Medicine Era",category:"Drug Approval",summary:"FDA approves the first CAR-T cell therapies: Novartis's Kymriah and Gilead/Kite's Yescarta, ushering in the cell therapy era.",detail:"CAR-T (Chimeric Antigen Receptor T-cell) therapy involved re-engineering patients' own immune cells to attack cancer. Priced at $373K-$475K per treatment, these therapies sparked both excitement and pricing debates. They represented a shift from drugs to living medicines.",dealValue:null,outcome:"CAR-T opened a new therapeutic modality. Gilead acquired Kite Pharma for $11.9B. Multiple next-gen CAR-T programs followed from Legend/J&J, BMS, and others.",related:[]},
+  {id:44,year:2019,title:"AbbVie Acquires Allergan",companies:["AbbVie","Allergan"],era:"Precision Medicine Era",category:"M&A",summary:"AbbVie acquires Allergan for $63B, gaining Botox and diversifying ahead of Humira's patent cliff.",detail:"With Humira's U.S. patents expiring in 2023, AbbVie needed diversification. Allergan's Botox ($5B+/year), aesthetics portfolio, and neuroscience pipeline provided it. The deal made AbbVie one of the world's largest pharma companies.",dealValue:"$63B acquisition",outcome:"Botox and Allergan's aesthetics business provided crucial revenue diversification as Humira biosimilars launched. AbbVie maintained its top-5 pharma position.",related:["AbbVie Spinoff","Actavis/Allergan"]},
+  {id:45,year:2019,title:"Bristol-Myers Squibb Acquires Celgene",companies:["Bristol-Myers Squibb","Celgene"],era:"Precision Medicine Era",category:"M&A",summary:"BMS acquires Celgene for $74B, the largest biopharma deal at that time, gaining Revlimid, Pomalyst, and Celgene's hematology pipeline.",detail:"The deal was controversial — BMS shareholders initially resisted. Celgene brought Revlimid ($12B/year peak), Pomalyst, and an impressive pipeline including Breyanzi (CAR-T) and luspatercept. The merger created a leading player in hematology and oncology.",dealValue:"$74B acquisition",outcome:"Created a combined company with $40B+ in revenue. Revlimid's patent cliff was managed through pipeline drugs. BMS became a top-5 global pharma company.",related:[]},
+  {id:46,year:2020,title:"Pfizer/BioNTech COVID-19 Vaccine (Comirnaty)",companies:["Pfizer","BioNTech"],era:"Precision Medicine Era",category:"Partnership",summary:"Pfizer and BioNTech develop the first FDA-authorized COVID-19 vaccine using mRNA technology, generating $37B in 2022 revenue alone.",detail:"BioNTech's mRNA platform, originally developed for cancer immunotherapy, was adapted for COVID-19 in January 2020. Pfizer's manufacturing scale and clinical trial infrastructure enabled unprecedented speed — from sequence to Emergency Use Authorization in 11 months. The vaccine's success validated mRNA technology as a platform.",dealValue:"$37B revenue in 2022 alone",outcome:"The vaccine generated over $75B in total revenue. mRNA technology was validated as a drug platform. BioNTech's market cap exceeded $100B at peak.",related:["Moderna mRNA"]},
+  {id:47,year:2020,title:"Moderna's mRNA Vaccine Success",companies:["Moderna"],era:"Precision Medicine Era",category:"Drug Approval",summary:"Moderna's mRNA-1273 COVID vaccine receives EUA, validating the company's decade-long bet on mRNA technology and transforming it from startup to pharma giant.",detail:"Moderna had been developing mRNA therapeutics since 2010 but had no approved products before COVID-19. The pandemic provided the ultimate proof-of-concept for its platform. From a $6B pre-pandemic valuation, Moderna's market cap soared to over $100B.",dealValue:null,outcome:"Moderna generated $36B from COVID vaccines in 2021-2022. The company pivoted to develop mRNA vaccines for flu, RSV, cancer, and rare diseases.",related:["Pfizer/BioNTech COVID"]},
+  {id:48,year:2021,title:"Humira Biosimilars Finally Launch in Europe",companies:["AbbVie","Multiple biosimilar makers"],era:"Precision Medicine Era",category:"Market Event",summary:"After years of patent litigation, Humira biosimilars launch in Europe, beginning the erosion of the best-selling drug's $20B/year franchise.",detail:"AbbVie had built a 'patent thicket' of 100+ patents around Humira, delaying biosimilar competition. European launches began eroding revenue, with U.S. biosimilars launching in 2023. The Humira story became a case study in pharmaceutical lifecycle management and patent strategy.",dealValue:null,outcome:"Humira's U.S. revenue dropped 35% in 2023 after biosimilar launch. AbbVie had already diversified via the Allergan acquisition.",related:["AbbVie Spinoff","AbbVie/Allergan"]},
+  {id:49,year:2022,title:"Inflation Reduction Act — Medicare Drug Price Negotiation",companies:["U.S. Government"],era:"Precision Medicine Era",category:"Regulatory",summary:"The Inflation Reduction Act allows Medicare to negotiate prices on select high-spend drugs for the first time, reshaping pharma's pricing outlook.",detail:"The IRA gave CMS the power to negotiate prices on a growing list of drugs (starting with 10 in 2026). It also capped Medicare Part D out-of-pocket costs at $2,000/year and penalized price increases above inflation. The first 10 drugs selected included Eliquis, Jardiance, Xarelto, and Januvia.",dealValue:null,outcome:"Pharma companies faced billions in potential revenue reductions. The law reshaped pricing strategies and accelerated the shift toward innovative, hard-to-replicate therapies.",related:[]},
+  {id:50,year:2023,title:"Pfizer Acquires Seagen",companies:["Pfizer","Seagen"],era:"Precision Medicine Era",category:"M&A",summary:"Pfizer acquires antibody-drug conjugate (ADC) leader Seagen for $43B, making its largest bet on next-generation oncology.",detail:"Pfizer used its COVID-19 vaccine windfall to acquire Seagen, gaining the ADC technology platform and drugs like Adcetris and Padcev. ADCs — which deliver cytotoxic payloads directly to cancer cells — represent one of oncology's fastest-growing drug classes.",dealValue:"$43B acquisition",outcome:"Pfizer gained a leading position in the ADC space. Padcev (for bladder cancer) became a blockbuster. The deal repositioned Pfizer for the post-COVID era.",related:["Pfizer/BioNTech COVID"]},
+  {id:51,year:2023,title:"Ozempic/Wegovy & the GLP-1 Revolution",companies:["Novo Nordisk","Eli Lilly"],era:"Precision Medicine Era",category:"Market Event",summary:"GLP-1 receptor agonists (Ozempic, Wegovy, Mounjaro) become the hottest drug class in pharma, treating both diabetes and obesity.",detail:"Novo Nordisk's semaglutide (Ozempic for diabetes, Wegovy for obesity) and Eli Lilly's tirzepatide (Mounjaro/Zepbound) created a $50B+ market virtually overnight. The drugs demonstrated dramatic weight loss and cardiovascular benefits, sparking comparisons to the statin revolution.",dealValue:null,outcome:"Novo Nordisk briefly became Europe's most valuable company. Eli Lilly's market cap exceeded $700B. GLP-1s reshaped expectations across healthcare — from cardiology to sleep apnea.",related:["Novo Nordisk Formed"]},
+  {id:52,year:2023,title:"J&J Consumer Health Spinoff (Kenvue IPO)",companies:["Johnson & Johnson","Kenvue"],era:"Precision Medicine Era",category:"Market Event",summary:"J&J spins off its consumer health division as Kenvue in the largest healthcare IPO ever ($3.8B), focusing J&J on pharma and medtech.",detail:"Kenvue took iconic brands like Tylenol, Band-Aid, Listerine, and Neutrogena. The spin-off followed a broader industry trend of pharma companies divesting consumer health to focus on higher-margin innovative medicines. GSK and Pfizer had done similar divestitures.",dealValue:"$3.8B IPO (largest healthcare IPO)",outcome:"J&J became a pure pharma/medtech company. Kenvue debuted as an independent consumer health giant. The spin-off reflected pharma's strategic shift toward innovation-driven portfolios.",related:["J&J Founded"]},
+  {id:53,year:2024,title:"AstraZeneca Acquires Alexion's Rare Disease Expansion",companies:["AstraZeneca"],era:"Precision Medicine Era",category:"Market Event",summary:"AstraZeneca continues to build on its $39B Alexion acquisition (2021), with rare disease revenues exceeding $8B/year.",detail:"AstraZeneca's 2021 acquisition of Alexion for $39B gave it Soliris/Ultomiris (for rare blood disorders) and a rare disease platform. By 2024, the rare disease unit was AstraZeneca's fastest-growing segment, validating the strategic bet on orphan drugs.",dealValue:"$39B Alexion acquisition (2021)",outcome:"AstraZeneca became a leader in rare diseases alongside its oncology and respiratory franchises. The company's diversification strategy was widely praised.",related:["AstraZeneca Formed","Orphan Drug Act"]},
+  {id:54,year:2024,title:"Rise of CDMOs: Samsung Biologics, Lonza, WuXi",companies:["Samsung Biologics","Lonza","WuXi Biologics"],era:"Precision Medicine Era",category:"Market Event",summary:"Contract Development and Manufacturing Organizations (CDMOs) become critical pharma infrastructure, with the biologics CDMO market exceeding $20B.",detail:"As biologics became more complex, many pharma companies outsourced manufacturing to specialized CDMOs. Samsung Biologics (South Korea), Lonza (Switzerland), and WuXi Biologics (China) became the three largest biologics CDMOs. However, WuXi faced U.S. legislative scrutiny over data security concerns.",dealValue:null,outcome:"CDMOs became essential to the pharma supply chain. The BIOSECURE Act debate highlighted geopolitical risks in pharma manufacturing.",related:[]},
+  {id:55,year:1996,title:"Novartis Launches Gleevec Predecessor Research",companies:["Novartis"],era:"Biotech Revolution",category:"Scientific",summary:"Brian Druker and Novartis begin clinical trials on STI-571 (imatinib), the BCR-ABL inhibitor that would become Gleevec.",detail:"The collaboration between Oregon Health & Science University researcher Brian Druker and Novartis (then Ciba-Geigy) was initially given low priority by the company. Druker's persistence in championing the compound was critical to its development.",dealValue:null,outcome:"Led to Gleevec's landmark 2001 approval. Became the model for academic-industry collaboration in targeted therapy.",related:["Gleevec Approval","Novartis Created"]}
+];
+
+const COMPANIES = [
+  {name:"Pfizer",founded:1849,hq:"New York, NY",focus:"Diversified Pharma & Vaccines",products:["Lipitor","Viagra","Prevnar","Comirnaty (COVID vaccine)","Paxlovid","Ibrance","Padcev"],deals:["Acquired Warner-Lambert ($90B, 2000)","Acquired Wyeth ($68B, 2009)","Acquired Seagen ($43B, 2023)","BioNTech COVID partnership"],desc:"The world's largest pharmaceutical company by revenue, Pfizer has grown through blockbuster drugs and mega-acquisitions. Its COVID-19 vaccine partnership with BioNTech generated $75B+ in revenue."},
+  {name:"Roche",founded:1896,hq:"Basel, Switzerland",focus:"Oncology & Diagnostics",products:["Herceptin","Avastin","Rituxan","Tecentriq","Ocrevus","Hemlibra"],deals:["Acquired Genentech ($46.8B, 2009)","Acquired Spark Therapeutics ($4.3B, 2019)"],desc:"The world's largest biotech-focused pharma company and leader in oncology and diagnostics. Roche's full acquisition of Genentech gave it the most successful oncology portfolio in history."},
+  {name:"Novartis",founded:1996,hq:"Basel, Switzerland",focus:"Innovative Medicines & Generics",products:["Gleevec","Entresto","Cosentyx","Kisqali","Kymriah (CAR-T)","Zolgensma"],deals:["Formed from Ciba-Geigy/Sandoz merger ($36B, 1996)","Acquired AveXis ($8.7B, 2018)","Sandoz generics spinoff (2023)"],desc:"Created from the merger of two Swiss chemical giants. Novartis pioneered targeted therapy with Gleevec and gene therapy with Zolgensma. Spun off Sandoz generics in 2023."},
+  {name:"Johnson & Johnson",founded:1886,hq:"New Brunswick, NJ",focus:"Pharma & MedTech",products:["Stelara","Darzalex","Erleada","Tremfya","Carvykti (CAR-T)"],deals:["Acquired Actelion ($30B, 2017)","Spun off Kenvue consumer health (2023)"],desc:"The most diversified healthcare company, now focused on pharma and medical devices after spinning off consumer health. Darzalex and Stelara are key revenue drivers."},
+  {name:"Merck & Co.",founded:1891,hq:"Rahway, NJ",focus:"Oncology & Vaccines",products:["Keytruda","Gardasil","Januvia","Lynparza","Lagevrio"],deals:["Acquired Organon ($14.9B, 2009)","Acquired Acceleron ($11.5B, 2021)","Acquired Prometheus Bio ($10.8B, 2023)"],desc:"Known for Keytruda, the world's best-selling drug ($25B+/year). Merck is a leader in immuno-oncology and vaccines (Gardasil HPV vaccine). Faces a major patent cliff as Keytruda loses exclusivity."},
+  {name:"AbbVie",founded:2013,hq:"North Chicago, IL",focus:"Immunology & Oncology",products:["Humira","Skyrizi","Rinvoq","Imbruvica","Botox","Vraylar"],deals:["Spun off from Abbott (2013)","Acquired Allergan ($63B, 2019)","Acquired ImmunoGen ($10.1B, 2024)"],desc:"Spun off from Abbott in 2013, AbbVie built the world's best-selling drug franchise (Humira, $200B+ lifetime). Acquired Allergan for Botox to diversify ahead of Humira's biosimilar cliff."},
+  {name:"Eli Lilly",founded:1876,hq:"Indianapolis, IN",focus:"Diabetes, Obesity & Neuroscience",products:["Mounjaro/Zepbound","Verzenio","Trulicity","Emgality","Donanemab"],deals:["Acquired Loxo Oncology ($8B, 2019)","Major GLP-1 manufacturing investments ($9B+)"],desc:"Transformed by the GLP-1 revolution (Mounjaro/Zepbound), Eli Lilly became the world's most valuable pharma company in 2024 ($700B+ market cap). A leader in diabetes, obesity, and Alzheimer's research."},
+  {name:"Gilead Sciences",founded:1987,hq:"Foster City, CA",focus:"Virology & Oncology",products:["Biktarvy","Descovy","Veklury (Remdesivir)","Yescarta (CAR-T)","Trodelvy"],deals:["Acquired Pharmasset ($11.2B, 2011)","Acquired Kite Pharma ($11.9B, 2017)","Acquired Immunomedics ($21B, 2020)"],desc:"Built on HIV antivirals, Gilead made history with its Hep C cure (Sovaldi/Harvoni). Expanded into oncology through CAR-T (Kite) and ADCs (Immunomedics/Trodelvy)."},
+  {name:"Amgen",founded:1980,hq:"Thousand Oaks, CA",focus:"Biologics & Biosimilars",products:["Enbrel","Prolia","Repatha","Lumakras","Tezspire","Biosimilar portfolio"],deals:["Acquired Immunex ($16B, 2002)","Acquired Horizon Therapeutics ($27.8B, 2023)"],desc:"The world's largest independent biotech company. Amgen pioneered recombinant protein drugs (Epogen, Neupogen) and is now building one of the largest biosimilar portfolios."},
+  {name:"Genentech",founded:1976,hq:"South San Francisco, CA",focus:"Oncology & Immunology (Roche subsidiary)",products:["Herceptin","Avastin","Rituxan","Tecentriq","Ocrevus"],deals:["IPO (1980) — one of Wall Street's biggest ever","Acquired by Roche ($46.8B, 2009)"],desc:"The company that created the biotech industry. Founded by Herbert Boyer and Robert Swanson, Genentech pioneered recombinant DNA drugs and built the world's leading oncology portfolio before being fully acquired by Roche."},
+  {name:"Novo Nordisk",founded:1923,hq:"Bagsværd, Denmark",focus:"Diabetes & Obesity",products:["Ozempic","Wegovy","Rybelsus","Tresiba","Victoza"],deals:["Formed from Novo/Nordisk merger (1989)","Major manufacturing expansion ($20B+ investment)"],desc:"The world's dominant diabetes company, Novo Nordisk was transformed by the GLP-1 revolution. Ozempic and Wegovy made it Europe's most valuable company, with demand far exceeding supply."},
+  {name:"AstraZeneca",founded:1999,hq:"Cambridge, UK",focus:"Oncology, Respiratory & Rare Disease",products:["Tagrisso","Imfinzi","Farxiga","Soliris/Ultomiris","Saphnelo"],deals:["Formed from Astra/Zeneca merger ($35B, 1999)","Acquired MedImmune ($15.6B, 2006)","Acquired Alexion ($39B, 2021)"],desc:"Formed by the merger of Swedish Astra and British Zeneca, AstraZeneca is now a top-5 global pharma company. Its oncology portfolio and Alexion rare disease unit drive growth."},
+  {name:"Sanofi",founded:1973,hq:"Paris, France",focus:"Immunology, Vaccines & Rare Disease",products:["Dupixent","Aubagio","Fluzone (vaccines)","Cerezyme"],deals:["Acquired Aventis ($65B, 2004)","Acquired Genzyme ($20B, 2011)","Consumer health JV with GSK"],desc:"France's largest pharma company, Sanofi is a global leader in vaccines (Sanofi Pasteur) and rare diseases (via Genzyme acquisition). Dupixent is its current growth driver in immunology."},
+  {name:"GSK (GlaxoSmithKline)",founded:2000,hq:"London, UK",focus:"Vaccines, HIV & Respiratory",products:["Shingrix","Trelegy","Dovato","Nucala","Arexvy (RSV vaccine)"],deals:["Formed from Glaxo Wellcome/SmithKline Beecham merger (2000)","Consumer health spinoff as Haleon (2022)","ViiV Healthcare HIV JV with Pfizer/Shionogi"],desc:"One of the world's largest vaccine companies (Shingrix, Arexvy). GSK spun off its consumer health division as Haleon in 2022 to focus on biopharma. Leader in HIV through ViiV Healthcare."},
+  {name:"Moderna",founded:2010,hq:"Cambridge, MA",focus:"mRNA Therapeutics",products:["Spikevax (COVID vaccine)","mRNA-1345 (RSV vaccine)","mRNA cancer vaccines (pipeline)"],deals:["IPO ($604M, 2018 — largest biotech IPO at the time)","BioNTech rival in mRNA space"],desc:"Founded on the promise of mRNA therapeutics, Moderna had no approved products before COVID-19. Its mRNA-1273 vaccine validated the platform and generated $36B+ in revenue. Now developing mRNA vaccines for flu, RSV, cancer, and rare diseases."},
+  {name:"BioNTech",founded:2008,hq:"Mainz, Germany",focus:"mRNA Cancer Immunotherapies",products:["Comirnaty (COVID vaccine, with Pfizer)","mRNA cancer vaccines (pipeline)","BiTE antibodies (pipeline)"],deals:["Pfizer COVID vaccine partnership (2020)","IPO (2019)","Multiple oncology collaborations"],desc:"Founded by Ugur Sahin and Özlem Türeci to develop mRNA cancer immunotherapies. The Pfizer partnership for COVID-19 generated $75B+ in combined revenue and validated mRNA technology at global scale."},
+  {name:"Bayer",founded:1863,hq:"Leverkusen, Germany",focus:"Pharma & Crop Science",products:["Xarelto","Eylea","Aspirin","Crop Science portfolio"],deals:["Acquired Monsanto ($63B, 2018)","Divested MaterialScience as Covestro"],desc:"One of the world's oldest pharma companies (Aspirin, 1897). Bayer's $63B Monsanto acquisition in 2018 was intended to create an ag-tech leader but resulted in $10B+ in Roundup litigation liabilities."},
+  {name:"Teva Pharmaceutical",founded:1901,hq:"Tel Aviv, Israel",focus:"Generics & Specialty Pharma",products:["Copaxone","Austedo","Ajovy","Generic drug portfolio"],deals:["Acquired Actavis Generics ($40.5B, 2016)","Major debt restructuring"],desc:"The world's largest generic drug manufacturer. Teva's $40.5B Actavis Generics acquisition in 2016 loaded the company with debt, leading to a multi-year turnaround under CEO Richard Francis."},
+  {name:"Biogen",founded:1978,hq:"Cambridge, MA",focus:"Neuroscience",products:["Tecfidera","Spinraza","Leqembi (with Eisai)","Skyclarys"],deals:["Biogen Idec formed (2003)","Leqembi partnership with Eisai","Acquired Reata ($7.3B, 2023)"],desc:"A neuroscience pioneer, Biogen co-developed Leqembi (the first Alzheimer's drug to slow disease progression) with Eisai. The company has faced controversy over its earlier Alzheimer's drug Aduhelm."},
+  {name:"Regeneron",founded:1988,hq:"Tarrytown, NY",focus:"Antibody-based Therapies",products:["Eylea","Dupixent (with Sanofi)","Libtayo","REGEN-COV (COVID antibody)"],deals:["Long-term collaboration with Sanofi on Dupixent","VelociSuite antibody discovery platform"],desc:"Built on its proprietary VelociSuite antibody technology platform, Regeneron co-developed Dupixent (now a $12B+/year drug) with Sanofi. Founder Leonard Schleifer and CSO George Yancopoulos built one of biotech's most productive R&D engines."}
+];
+
+const QUIZ_QUESTIONS = [
+  // Multiple Choice
+  {type:"mc",q:"Which company acquired Genentech in 2009?",options:["Pfizer","Roche","Novartis","Amgen"],answer:1,explanation:"Roche acquired the remaining 44% of Genentech it didn't already own for $46.8B in 2009, making it a fully owned subsidiary."},
+  {type:"mc",q:"What was the best-selling drug of all time by annual revenue?",options:["Lipitor","Keytruda","Humira","Enbrel"],answer:2,explanation:"Humira (adalimumab) by AbbVie reached peak annual sales of ~$21B in 2022, making it the best-selling drug ever by annual revenue. Lifetime revenue exceeded $200B."},
+  {type:"mc",q:"Which two companies merged to form Novartis in 1996?",options:["Roche & Bayer","Ciba-Geigy & Sandoz","Hoechst & Schering","Astra & Zeneca"],answer:1,explanation:"Ciba-Geigy and Sandoz, both Swiss chemical/pharma giants, merged in a $36B deal to create Novartis, which was the largest merger in corporate history at that time."},
+  {type:"mc",q:"What technology platform did the Pfizer/BioNTech COVID-19 vaccine use?",options:["Adenovirus vector","Inactivated virus","mRNA","Protein subunit"],answer:2,explanation:"Comirnaty used mRNA (messenger RNA) technology, originally developed by BioNTech for cancer immunotherapy. It was the first mRNA vaccine to receive FDA authorization."},
+  {type:"mc",q:"Which company did Pfizer acquire in 2000 to gain control of Lipitor?",options:["Wyeth","Warner-Lambert","Pharmacia","Monsanto"],answer:1,explanation:"Pfizer acquired Warner-Lambert for $90B in 2000, winning a hostile bidding war to gain full control of Lipitor, which became the best-selling drug in history ($125B+ lifetime revenue)."},
+  {type:"mc",q:"What was the Orphan Drug Act (1984) designed to incentivize?",options:["Generic drug competition","Vaccine development","Rare disease drug development","Antibiotic research"],answer:2,explanation:"The Orphan Drug Act provided tax credits, marketing exclusivity, and grants for drugs treating diseases affecting fewer than 200,000 Americans, creating the rare disease pharma business model."},
+  {type:"mc",q:"Which company's acquisition of Pharmasset led to the Hepatitis C cure?",options:["Amgen","Gilead Sciences","AbbVie","Bristol-Myers Squibb"],answer:1,explanation:"Gilead acquired Pharmasset for $11.2B in 2011, gaining sofosbuvir, which became Sovaldi/Harvoni — curing Hep C in 95%+ of patients. The franchise generated $50B+ in total revenue."},
+  {type:"mc",q:"What is Keytruda (pembrolizumab)?",options:["A statin for cholesterol","A GLP-1 receptor agonist","A PD-1 checkpoint inhibitor","An antibiotic"],answer:2,explanation:"Keytruda is a PD-1 checkpoint inhibitor that unleashes the immune system against cancer. Developed by Merck, it became the world's best-selling drug at $25B+/year, approved in 30+ cancer types."},
+  {type:"mc",q:"Which act first required drugs to prove safety before marketing in the U.S.?",options:["Pure Food and Drug Act (1906)","Federal Food, Drug, and Cosmetic Act (1938)","Kefauver-Harris Amendment (1962)","Hatch-Waxman Act (1984)"],answer:1,explanation:"The 1938 FD&C Act, passed after the Elixir Sulfanilamide tragedy killed 107 people, required pre-market safety review for the first time. The 1962 amendment added the efficacy requirement."},
+  {type:"mc",q:"Which company was spun off from Abbott Laboratories in 2013?",options:["AbbVie","Kenvue","Haleon","Viatris"],answer:0,explanation:"AbbVie was spun off from Abbott in 2013 as a pure-play pharmaceutical company, with Humira as its centerpiece drug. Abbott retained its medtech, diagnostics, and nutrition businesses."},
+  {type:"mc",q:"What did the Inflation Reduction Act (2022) allow for the first time?",options:["Generic drug imports from Canada","Medicare negotiation of drug prices","FDA to approve biosimilars","Direct-to-consumer drug advertising"],answer:1,explanation:"The IRA gave CMS the power to negotiate prices on select high-spend Medicare drugs for the first time, starting with 10 drugs in 2026. It also capped Part D out-of-pocket costs at $2,000/year."},
+  {type:"mc",q:"Which company developed the first oral contraceptive pill (Enovid)?",options:["Pfizer","Merck","G.D. Searle","Eli Lilly"],answer:2,explanation:"G.D. Searle developed Enovid, approved by the FDA in 1960 as the first oral contraceptive. Searle was later acquired through the Monsanto/Pharmacia chain, eventually becoming part of Pfizer."},
+  {type:"mc",q:"What drug class are Ozempic and Mounjaro?",options:["SGLT2 inhibitors","PD-1 inhibitors","GLP-1 receptor agonists","TNF inhibitors"],answer:2,explanation:"Ozempic (Novo Nordisk) and Mounjaro (Eli Lilly) are GLP-1 receptor agonists that treat diabetes and obesity. They created a $50B+ market and transformed both companies' valuations."},
+  {type:"mc",q:"Pfizer's $160B merger with Allergan in 2015 was blocked because it was considered a:",options:["Monopoly","Tax inversion","Patent violation","National security threat"],answer:1,explanation:"Pfizer sought to redomicile to Ireland (Allergan's home) to lower taxes. The Obama Treasury Department issued new rules targeting such inversions, killing the deal. Allergan was later acquired by AbbVie."},
+  {type:"mc",q:"What type of therapy is Kymriah (tisagenlecleucel)?",options:["Monoclonal antibody","Gene therapy","CAR-T cell therapy","Small molecule"],answer:2,explanation:"Kymriah (Novartis) was one of the first two CAR-T cell therapies approved by the FDA in 2017. It re-engineers patients' own T cells to attack cancer cells, representing a shift to 'living medicines.'"},
+  {type:"mc",q:"Which company acquired Seagen for $43B in 2023?",options:["Merck","Pfizer","Roche","AstraZeneca"],answer:1,explanation:"Pfizer acquired antibody-drug conjugate (ADC) leader Seagen for $43B, using its COVID-19 vaccine windfall to reposition for the post-pandemic era in oncology."},
+  {type:"mc",q:"What was Genentech's founding year?",options:["1970","1976","1980","1986"],answer:1,explanation:"Genentech was founded in 1976 by Herbert Boyer (UCSF scientist) and Robert Swanson (venture capitalist). Their meeting at a San Francisco bar launched the entire biotech industry."},
+  {type:"mc",q:"What company did AstraZeneca acquire in 2021 to enter rare diseases?",options:["Genzyme","Alexion","BioMarin","Ultragenyx"],answer:1,explanation:"AstraZeneca acquired Alexion Pharmaceuticals for $39B in 2021, gaining Soliris/Ultomiris and a rare disease platform that became AZ's fastest-growing segment."},
+  {type:"mc",q:"Which drug was the first product of recombinant DNA technology to reach patients?",options:["Herceptin","Enbrel","Humulin (recombinant insulin)","Epogen"],answer:2,explanation:"Humulin, recombinant human insulin, was approved by the FDA in 1982. Developed by Genentech and manufactured by Eli Lilly, it was the first commercial product of genetic engineering."},
+  {type:"mc",q:"BMS acquired Celgene in 2019 primarily to gain which drug?",options:["Opdivo","Revlimid","Keytruda","Humira"],answer:1,explanation:"BMS's $74B acquisition of Celgene was primarily driven by Revlimid (lenalidomide), which generated $12B/year at peak for multiple myeloma, plus Celgene's hematology pipeline including CAR-T."},
+  // Timeline Questions
+  {type:"timeline",q:"Was Genentech founded BEFORE or AFTER the Kefauver-Harris Amendment (1962)?",answer:"after",eventYear:1976,refYear:1962,explanation:"Genentech was founded in 1976, 14 years after the 1962 Kefauver-Harris Amendment that required drugs to prove efficacy. The amendment shaped the regulatory environment Genentech would operate in."},
+  {type:"timeline",q:"Did Pfizer acquire Warner-Lambert BEFORE or AFTER the Roche/Genentech full acquisition?",answer:"before",eventYear:2000,refYear:2009,explanation:"Pfizer acquired Warner-Lambert in 2000 (for Lipitor). Roche's full acquisition of Genentech came 9 years later in 2009."},
+  {type:"timeline",q:"Was the FDA established BEFORE or AFTER Bayer was founded?",answer:"after",eventYear:1938,refYear:1863,explanation:"Bayer was founded in 1863. The FDA (via the FD&C Act) was established in 1938, 75 years later. For most of pharma's early history, there was no regulatory oversight."},
+  {type:"timeline",q:"Did the Orphan Drug Act pass BEFORE or AFTER Amgen was founded?",answer:"after",eventYear:1984,refYear:1980,explanation:"Amgen was founded in 1980. The Orphan Drug Act passed in 1984, creating the rare disease drug incentives that many biotechs (like Genzyme) would later exploit."},
+  {type:"timeline",q:"Was Novartis formed BEFORE or AFTER the Hatch-Waxman Act?",answer:"after",eventYear:1996,refYear:1984,explanation:"Hatch-Waxman passed in 1984, creating the generics framework. Novartis was formed from the Ciba-Geigy/Sandoz merger in 1996. Novartis's Sandoz division became the world's largest generics company."},
+  {type:"timeline",q:"Did AbbVie spin off from Abbott BEFORE or AFTER the BMS/Celgene merger?",answer:"before",eventYear:2013,refYear:2019,explanation:"AbbVie spun off from Abbott in 2013. The BMS/Celgene merger happened in 2019, six years later."},
+  {type:"timeline",q:"Was Herceptin approved BEFORE or AFTER Gleevec?",answer:"before",eventYear:1998,refYear:2001,explanation:"Herceptin was approved in 1998 for HER2+ breast cancer. Gleevec was approved in 2001 for CML. Both were milestones in targeted cancer therapy."},
+  {type:"timeline",q:"Was AZT approved for HIV BEFORE or AFTER the Genentech IPO?",answer:"after",eventYear:1987,refYear:1980,explanation:"The Genentech IPO was in 1980. AZT was approved for HIV/AIDS in 1987, seven years later."},
+  {type:"timeline",q:"Did the Inflation Reduction Act pass BEFORE or AFTER Pfizer acquired Seagen?",answer:"before",eventYear:2022,refYear:2023,explanation:"The IRA was signed in August 2022. Pfizer's Seagen acquisition closed in December 2023."},
+  {type:"timeline",q:"Was Aspirin synthesized BEFORE or AFTER Johnson & Johnson was founded?",answer:"after",eventYear:1897,refYear:1886,explanation:"J&J was incorporated in 1886. Bayer synthesized Aspirin in 1897, 11 years later. Both events occurred in the early era of the pharmaceutical industry."},
+  {type:"timeline",q:"Did Sanofi acquire Aventis BEFORE or AFTER the AstraZeneca/MedImmune deal?",answer:"before",eventYear:2004,refYear:2006,explanation:"Sanofi acquired Aventis in 2004 for $65B. AstraZeneca acquired MedImmune in 2006 for $15.6B."},
+  {type:"timeline",q:"Was Moderna founded BEFORE or AFTER the Gilead/Pharmasset acquisition?",answer:"before",eventYear:2010,refYear:2011,explanation:"Moderna was founded in 2010. Gilead acquired Pharmasset in 2011. Both events proved transformative for their respective companies."},
+  {type:"timeline",q:"Did the Pure Food and Drug Act pass BEFORE or AFTER Pfizer's expansion into pharmaceuticals?",answer:"after",eventYear:1906,refYear:1901,explanation:"Pfizer began shifting to pharmaceuticals around 1901. The Pure Food and Drug Act was passed in 1906."},
+  {type:"timeline",q:"Was the Pfizer/BioNTech COVID vaccine authorized BEFORE or AFTER AbbVie acquired Allergan?",answer:"after",eventYear:2020,refYear:2019,explanation:"AbbVie acquired Allergan in 2019. The Pfizer/BioNTech COVID vaccine received Emergency Use Authorization in December 2020."},
+  {type:"timeline",q:"Did Eli Lilly manufacture Humulin BEFORE or AFTER Roche launched Valium?",answer:"after",eventYear:1982,refYear:1965,explanation:"Roche launched Valium in 1963 (it became dominant by 1965). Humulin was approved in 1982. There's a 17-year gap between these milestones."},
+  {type:"timeline",q:"Was BioNTech founded BEFORE or AFTER Amgen acquired Immunex?",answer:"after",eventYear:2008,refYear:2002,explanation:"Amgen acquired Immunex in 2002 for Enbrel. BioNTech was founded in 2008 by Ugur Sahin and Özlem Türeci in Mainz, Germany."},
+  {type:"timeline",q:"Did the GLP-1 revolution (Ozempic/Wegovy dominance) begin BEFORE or AFTER J&J spun off Kenvue?",answer:"same year",eventYear:2023,refYear:2023,explanation:"Both events occurred in 2023. The GLP-1 revolution reached full momentum in 2023, the same year J&J completed the Kenvue consumer health spinoff."},
+  {type:"timeline",q:"Was the Bayh-Dole Act passed BEFORE or AFTER the Genentech IPO?",answer:"same year",eventYear:1980,refYear:1980,explanation:"Both happened in 1980! The Bayh-Dole Act and the Genentech IPO both occurred in 1980, making it a landmark year for biotech commercialization."},
+  {type:"timeline",q:"Was Chlorpromazine (Thorazine) approved BEFORE or AFTER Jonas Salk's polio vaccine?",answer:"before",eventYear:1952,refYear:1955,explanation:"Chlorpromazine was approved in 1952, three years before Salk's polio vaccine was licensed in 1955."},
+  {type:"timeline",q:"Did Novo Nordisk form via merger BEFORE or AFTER AstraZeneca was created?",answer:"before",eventYear:1988,refYear:1999,explanation:"Novo Nordisk was formed from the Novo/Nordisk merger in 1989. AstraZeneca was created from the Astra/Zeneca merger in 1999, a decade later."}
+];
+
+const ERAS = ["All","Early Pharma","The Blockbuster Era","Biotech Revolution","Consolidation Era","Precision Medicine Era"];
+const CATEGORIES = ["All","M&A","Drug Approval","Company Founded","Regulatory","Market Event","IPO","Partnership","Patent","Scientific"];
+
+// ============================================================
+// STATE
+// ============================================================
+let activeEra = "All";
+let activeCat = "All";
+let quizState = {mode:null,questions:[],current:0,score:0,answered:false};
+
+// ============================================================
+// NAV
+// ============================================================
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Active nav on scroll
+window.addEventListener('scroll',()=>{
+  const sections = ['hero','timeline','companies','quiz','about'];
+  let current = '';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-section') === current);
+  });
+});
+
+// ============================================================
+// TIMELINE
+// ============================================================
+function renderEraFilters(){
+  const c = document.getElementById('eraFilters');
+  c.innerHTML = ERAS.map(e=>`<button class="era-btn${e===activeEra?' active':''}" onclick="filterEra('${e}')">${e==='All'?'All Eras':e}</button>`).join('');
+}
+function renderCatFilters(){
+  const c = document.getElementById('catFilters');
+  c.innerHTML = CATEGORIES.map(cat=>`<button class="cat-btn${cat===activeCat?' active':''}" onclick="filterCat('${cat}')">${cat}</button>`).join('');
+}
+function filterEra(era){activeEra=era;renderEraFilters();renderTimeline()}
+function filterCat(cat){activeCat=cat;renderCatFilters();renderTimeline()}
+
+function renderTimeline(){
+  const container = document.getElementById('timelineContainer');
+  let filtered = MILESTONES.filter(m=>{
+    if(activeEra!=='All' && m.era!==activeEra) return false;
+    if(activeCat!=='All' && m.category!==activeCat) return false;
+    return true;
+  }).sort((a,b)=>a.year-b.year);
+
+  const line = '<div class="timeline-line"></div>';
+  const items = filtered.map(m=>`
+    <div class="timeline-item" data-id="${m.id}">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="openMilestoneModal(${m.id})">
+        <div class="tl-year">${m.year}</div>
+        <div class="tl-title">${m.title}</div>
+        <div class="tl-companies">${m.companies.join(' · ')}</div>
+        <div class="tl-summary">${m.summary}</div>
+        <span class="tl-tag" data-cat="${m.category}">${m.category}</span>
+      </div>
+    </div>
+  `).join('');
+  container.innerHTML = line + items;
+  observeTimeline();
+}
+
+function observeTimeline(){
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+  },{threshold:0.1});
+  document.querySelectorAll('.timeline-item').forEach(el=>observer.observe(el));
+}
+
+// ============================================================
+// MILESTONE MODAL
+// ============================================================
+function openMilestoneModal(id){
+  const m = MILESTONES.find(x=>x.id===id);
+  if(!m) return;
+  const tagStyle = getTagStyle(m.category);
+  let html = `
+    <span class="modal-tag" data-cat="${m.category}" style="${tagStyle}">${m.category}</span>
+    <div class="modal-year">${m.year}</div>
+    <h2 class="modal-title">${m.title}</h2>
+    <div class="modal-companies">${m.companies.join(' · ')}</div>
+    <div class="modal-section"><h4>The Story</h4><p>${m.detail}</p></div>
+  `;
+  if(m.dealValue) html += `<div class="modal-section"><h4>Deal Value</h4><div class="modal-deal-value">${m.dealValue}</div></div>`;
+  html += `<div class="modal-section"><h4>Strategic Outcome</h4><p>${m.outcome}</p></div>`;
+  if(m.related && m.related.length){
+    html += `<div class="modal-section"><h4>Related Events</h4><div class="modal-related">${m.related.map(r=>`<span class="modal-related-tag" onclick="navigateRelated('${r}')">${r}</span>`).join('')}</div></div>`;
+  }
+  document.getElementById('modalBody').innerHTML = html;
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function openCompanyModal(name){
+  const c = COMPANIES.find(x=>x.name===name);
+  if(!c) return;
+  let html = `
+    <span class="modal-tag" data-cat="Company Founded" style="background:rgba(100,130,200,.12);color:#8aa4d6">Company Profile</span>
+    <div class="modal-year">Founded ${c.founded}</div>
+    <h2 class="modal-title">${c.name}</h2>
+    <div class="modal-companies">${c.hq} · ${c.focus}</div>
+    <div class="modal-section"><h4>Overview</h4><p>${c.desc}</p></div>
+    <div class="modal-section"><h4>Key Products</h4><p>${c.products.join(' · ')}</p></div>
+    <div class="modal-section"><h4>Landmark Deals</h4><p>${c.deals.join('<br>')}</p></div>
+  `;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e){
+  if(e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function navigateRelated(title){
+  const m = MILESTONES.find(x=>x.title.includes(title) || title.includes(x.title.substring(0,15)));
+  if(m) openMilestoneModal(m.id);
+}
+
+function getTagStyle(cat){
+  const styles = {"M&A":"background:rgba(201,168,76,.12);color:#c9a84c","Drug Approval":"background:rgba(46,196,182,.12);color:#2ec4b6","Company Founded":"background:rgba(100,130,200,.12);color:#8aa4d6","Regulatory":"background:rgba(231,76,60,.12);color:#e74c3c","Market Event":"background:rgba(155,89,182,.12);color:#b57edc","IPO":"background:rgba(39,174,96,.12);color:#27ae60","Partnership":"background:rgba(52,152,219,.12);color:#5dade2","Patent":"background:rgba(243,156,18,.12);color:#f39c12","Scientific":"background:rgba(142,68,173,.12);color:#af7ac5"};
+  return styles[cat]||'';
+}
+
+// ============================================================
+// COMPANIES
+// ============================================================
+function renderCompanies(){
+  const grid = document.getElementById('companyGrid');
+  grid.innerHTML = COMPANIES.map(c=>`
+    <div class="company-card" onclick="openCompanyModal('${c.name}')">
+      <div class="company-header">
+        <div class="company-name">${c.name}</div>
+        <div class="company-founded">Est. ${c.founded}</div>
+      </div>
+      <div class="company-hq">${c.hq}</div>
+      <div class="company-focus">${c.focus}</div>
+      <div class="company-products"><strong>Key Products:</strong> ${c.products.slice(0,4).join(', ')}</div>
+      <div class="company-deals">${c.deals[0]||''}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function shuffleArray(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+
+function startQuiz(mode){
+  let pool;
+  if(mode==='timeline') pool = QUIZ_QUESTIONS.filter(q=>q.type==='timeline');
+  else if(mode==='mc') pool = QUIZ_QUESTIONS.filter(q=>q.type==='mc');
+  else pool = [...QUIZ_QUESTIONS];
+
+  const questions = shuffleArray(pool).slice(0,15);
+  quizState = {mode,questions,current:0,score:0,answered:false};
+
+  document.getElementById('quizStart').style.display = 'none';
+  document.getElementById('quizResults').style.display = 'none';
+  document.getElementById('quizPlay').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  quizState.answered = false;
+
+  document.getElementById('quizCount').textContent = `${quizState.current+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width = `${((quizState.current)/total)*100}%`;
+  document.getElementById('quizScore').textContent = `Score: ${quizState.score}`;
+  document.getElementById('quizQNum').textContent = `Question ${quizState.current+1}`;
+  document.getElementById('quizQText').textContent = q.q;
+  document.getElementById('quizExplanation').classList.remove('show');
+  document.getElementById('quizNextBtn').style.display = 'none';
+
+  const optDiv = document.getElementById('quizOptions');
+  if(q.type==='mc'){
+    optDiv.innerHTML = q.options.map((o,i)=>`<button class="quiz-option" onclick="answerMC(${i})">${o}</button>`).join('');
+  } else {
+    const opts = ['Before','After'];
+    if(q.answer === 'same year') opts.push('Same Year');
+    optDiv.innerHTML = opts.map(o=>`<button class="quiz-option" onclick="answerTimeline('${o.toLowerCase()}')">${o}</button>`).join('');
+  }
+}
+
+function answerMC(idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.current];
+  const buttons = document.querySelectorAll('.quiz-option');
+  buttons.forEach((b,i)=>{
+    b.classList.add('disabled');
+    if(i===q.answer) b.classList.add('correct');
+    if(i===idx && idx!==q.answer) b.classList.add('wrong');
+  });
+  if(idx===q.answer) quizState.score++;
+  showExplanation(q);
+}
+
+function answerTimeline(ans){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.current];
+  const correct = q.answer === 'same year' ? 'same year' : q.answer;
+  const buttons = document.querySelectorAll('.quiz-option');
+  buttons.forEach(b=>{
+    b.classList.add('disabled');
+    if(b.textContent.toLowerCase()===correct) b.classList.add('correct');
+    if(b.textContent.toLowerCase()===ans && ans!==correct) b.classList.add('wrong');
+  });
+  if(ans===correct) quizState.score++;
+  showExplanation(q);
+}
+
+function showExplanation(q){
+  const el = document.getElementById('quizExplanation');
+  el.textContent = q.explanation;
+  el.classList.add('show');
+  document.getElementById('quizScore').textContent = `Score: ${quizState.score}`;
+  document.getElementById('quizNextBtn').style.display = 'inline-flex';
+  document.getElementById('quizNextBtn').textContent = quizState.current < quizState.questions.length-1 ? 'Next Question' : 'See Results';
+}
+
+function nextQuestion(){
+  if(quizState.current < quizState.questions.length-1){
+    quizState.current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizResults').style.display = 'block';
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.score/total)*100);
+  document.getElementById('quizFinalScore').textContent = `${quizState.score} / ${total} (${pct}%)`;
+
+  let tier, desc;
+  if(pct>=90){tier='C-Suite';desc='Exceptional pharma knowledge. You could run a pharmaceutical company.';}
+  else if(pct>=70){tier='VP-Level';desc='Strong understanding of pharma\'s business landscape. Ready for the boardroom.';}
+  else if(pct>=50){tier='Director';desc='Solid grasp of pharma fundamentals. Keep studying the deals and milestones.';}
+  else if(pct>=30){tier='Analyst';desc='You know the basics. Dive deeper into the timeline to level up.';}
+  else{tier='Intern';desc='Time to hit the PharmaChronicles timeline and study up!';}
+
+  document.getElementById('quizTier').textContent = `Performance Tier: ${tier}`;
+  document.getElementById('quizTierDesc').textContent = desc;
+  document.getElementById('quizProgressFill').style.width = '100%';
+}
+
+function resetQuiz(){
+  document.getElementById('quizResults').style.display = 'none';
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizStart').style.display = 'block';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderEraFilters();
+renderCatFilters();
+renderTimeline();
+renderCompanies();
+
+// ============================================================
+// SME CHATBOT
+// ============================================================
+function toggleChat(){
+  const panel = document.getElementById('chatPanel');
+  const btn = document.getElementById('chatToggle');
+  panel.classList.toggle('open');
+  btn.classList.toggle('open');
+  if(panel.classList.contains('open')) document.getElementById('chatInput').focus();
+}
+
+function askSuggestion(el){
+  document.getElementById('chatInput').value = el.textContent;
+  sendChat();
+}
+
+function addChatMsg(text, sender){
+  const div = document.createElement('div');
+  div.className = `chat-msg ${sender}`;
+  if(sender==='bot') div.innerHTML = `<div class="msg-label">Pharma SME</div>${text}`;
+  else div.textContent = text;
+  const container = document.getElementById('chatMessages');
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = '';
+  addChatMsg(q, 'user');
+  // Hide suggestions after first message
+  document.getElementById('chatSuggestions').style.display = 'none';
+  const answer = generateAnswer(q);
+  setTimeout(()=> addChatMsg(answer, 'bot'), 300 + Math.random()*400);
+}
+
+function generateAnswer(query){
+  const q = query.toLowerCase();
+
+  // Search companies
+  const matchedCompanies = COMPANIES.filter(c =>
+    q.includes(c.name.toLowerCase()) ||
+    c.name.toLowerCase().split(/[\s/]+/).some(w => w.length > 3 && q.includes(w))
+  );
+
+  // Search milestones
+  const matchedMilestones = MILESTONES.filter(m => {
+    const title = m.title.toLowerCase();
+    const summary = m.summary.toLowerCase();
+    const companies = m.companies.map(c=>c.toLowerCase());
+    const words = q.replace(/[?.,!]/g,'').split(/\s+/).filter(w=>w.length>3);
+    return words.some(w => title.includes(w) || summary.includes(w) || companies.some(c=>c.includes(w)));
+  });
+
+  // Category-specific queries
+  if(q.match(/biggest|largest|most expensive/) && q.match(/deal|merger|m&a|acquisition|acqui/)){
+    const deals = MILESTONES.filter(m=>m.category==='M&A' && m.dealValue);
+    const sorted = deals.sort((a,b)=>{
+      const getNum = s => {const m=s.match(/\$(\d+)/);return m?parseInt(m[1]):0;};
+      return getNum(b.dealValue)-getNum(a.dealValue);
+    });
+    if(sorted.length){
+      const top = sorted.slice(0,3);
+      return `The largest pharma deals in our timeline:<br><br>${top.map(d=>`<strong>${d.title}</strong> (${d.year}) — ${d.dealValue}`).join('<br><br>')}`;
+    }
+  }
+
+  if(q.match(/biotech/) && q.match(/history|origin|start|birth|how|when/)){
+    const biotech = MILESTONES.filter(m=>m.era==='Biotech Revolution').sort((a,b)=>a.year-b.year);
+    return `The biotech era began in the mid-1970s:<br><br>${biotech.slice(0,4).map(m=>`<strong>${m.year}</strong> — ${m.title}: ${m.summary.substring(0,120)}...`).join('<br><br>')}<br><br>The founding of Genentech in 1976 is widely considered the birth of the biotech industry.`;
+  }
+
+  if(q.match(/fda|regulation|regulatory/)){
+    const reg = MILESTONES.filter(m=>m.category==='Regulatory').sort((a,b)=>a.year-b.year);
+    if(reg.length){
+      return `Key regulatory milestones in pharma history:<br><br>${reg.slice(0,4).map(m=>`<strong>${m.year}</strong> — ${m.title}: ${m.summary.substring(0,100)}...`).join('<br><br>')}`;
+    }
+  }
+
+  if(q.match(/blockbuster|best.?selling|top.?selling|biggest drug/)){
+    const drugs = MILESTONES.filter(m=>m.category==='Drug Approval').sort((a,b)=>a.year-b.year);
+    return `Some of the most important drug approvals in pharma history:<br><br>${drugs.slice(0,5).map(m=>`<strong>${m.title}</strong> (${m.year}) — ${m.summary.substring(0,100)}...`).join('<br><br>')}<br><br>Lipitor holds the record as the best-selling drug of all time ($125B+ lifetime revenue), while Humira had the highest peak annual sales ($21B in 2022).`;
+  }
+
+  if(q.match(/era|period|phase/) || q.match(/how many|timeline overview|overview/)){
+    const eras = [...new Set(MILESTONES.map(m=>m.era))];
+    const eraSummary = eras.map(era=>{
+      const items = MILESTONES.filter(m=>m.era===era);
+      const years = items.map(m=>m.year);
+      return `<strong>${era}</strong> (${Math.min(...years)}–${Math.max(...years)}): ${items.length} milestones`;
+    });
+    return `PharmaChronicles covers ${MILESTONES.length} milestones across these eras:<br><br>${eraSummary.join('<br>')}<br><br>Ask about any era or company for more details!`;
+  }
+
+  // Company match
+  if(matchedCompanies.length > 0){
+    const c = matchedCompanies[0];
+    return `<strong>${c.name}</strong> (Est. ${c.founded})<br>${c.hq} · ${c.focus}<br><br>${c.desc}<br><br><strong>Key Products:</strong> ${c.products.join(', ')}<br><br><strong>Notable Deals:</strong><br>${c.deals.slice(0,3).join('<br>')}`;
+  }
+
+  // Milestone matches
+  if(matchedMilestones.length > 0){
+    if(matchedMilestones.length === 1){
+      const m = matchedMilestones[0];
+      let resp = `<strong>${m.title}</strong> (${m.year})<br><br>${m.detail}`;
+      if(m.dealValue) resp += `<br><br><strong>Deal Value:</strong> ${m.dealValue}`;
+      if(m.outcome) resp += `<br><br><strong>Outcome:</strong> ${m.outcome}`;
+      return resp;
+    }
+    const top = matchedMilestones.slice(0,4);
+    return `I found ${matchedMilestones.length} related milestones:<br><br>${top.map(m=>`<strong>${m.title}</strong> (${m.year}) — ${m.summary.substring(0,100)}...`).join('<br><br>')}${matchedMilestones.length>4?`<br><br><em>...and ${matchedMilestones.length-4} more. Try a more specific question!</em>`:''}`;
+  }
+
+  // Quiz-related
+  if(q.match(/quiz|test|question/)){
+    return `You can test your pharma knowledge in the <a onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'});toggleChat()">Quiz section</a>! Choose from Mixed, Timeline-only, or Multiple Choice formats. There are ${QUIZ_QUESTIONS.length}+ questions covering deals, drugs, and industry history.`;
+  }
+
+  // Fallback
+  const randomMilestone = MILESTONES[Math.floor(Math.random()*MILESTONES.length)];
+  return `I couldn't find a specific match for that query. Try asking about:<br><br>• A <strong>company</strong> (Pfizer, Roche, Amgen...)<br>• A <strong>drug</strong> (Gleevec, Lipitor, Herceptin...)<br>• A <strong>topic</strong> (biggest M&A deals, FDA regulation, biotech history)<br>• An <strong>era</strong> (Early Pharma, Biotech Revolution...)<br><br>Here's a random fact: <strong>${randomMilestone.title}</strong> (${randomMilestone.year}) — ${randomMilestone.summary.substring(0,120)}...`;
+}
+</script>
+</body>
+</html>
